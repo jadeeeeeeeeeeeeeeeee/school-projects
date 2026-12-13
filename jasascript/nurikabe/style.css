@@ -1,0 +1,66 @@
+p {
+    margin: 0.2em;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16;
+}
+table {
+    border-collapse: collapse;
+}
+tr 
+td {
+    height: 50px;
+    width: 50px;
+    border: solid black 3px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+#rules {
+    text-align: left;
+}
+#menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+#game {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+#status {
+    color: green;
+    font-weight: bold;
+}
+.wall.error {
+    background: repeating-linear-gradient(
+        45deg,
+        black,
+        black 10px,
+        rgb(128 0 0) 10px,
+        rgb(128 0 0) 20px
+);
+}
+.wall {
+    background-color: black !important;
+}
+.error {
+    background-color: rgb(255 0 0 / 50%);
+}
+.popup {
+    position: fixed;
+    inset: 0px;
+    width: 400px;
+    height: fit-content;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    margin: auto;
+    text-align: center;
+}
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurikabe assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu">
+        <button id="leaderboard-button">Leaderboards</button>
+        <button id="rules-button">Rules</button>
+        <button id="load-button">Load saved state</button>
+        <label for="name-input">Name:</label>
+        <input id="name-input" type="text" placeholder="John Nurikabe" maxlength="20">
+        <label for="difficulty-select"></label>
+        <select id="difficulty-select">
+            <option value="Puzzle 1">Easy</option>
+            <option value="Puzzle 2">Medium</option>
+            <option value="Puzzle 3">Hard</option>
+            <option value="Puzzle 4">Challenging</option>
+        </select>
+        <button id="new-game-button">New game</button>
+    </div>
+
+    <div id="game" class="hidden">
+        <p><strong>Player: </strong><span id="player-name"></span></p>
+        <p>Current puzzle: <span id="puzzle-name"></span> (<span id="difficulty"></span>)</p>
+        <div id="board">
+
+        </div>
+        <p id="time"></p>
+        <div id="game-menu">
+            <button id="save-button">Save current state</button>
+            <button id="menu-button">Return to menu</button>
+        </div>
+        <p id="status" role="status"></p>
+    </div>
+    
+    <dialog id="leaderboard" class="popup">
+        <select id="leaderboard-select">
+            <option value="Puzzle 1">Easy</option>
+            <option value="Puzzle 2">Medium</option>
+            <option value="Puzzle 3">Hard</option>
+            <option value="Puzzle 4">Challenging</option>
+        </select>
+        <div id="leaderboard-content"></div>
+    </dialog>
+    <dialog id="rules" class="popup">
+        <strong>Rules of the puzzle</strong>
+        <p>You will be given a grid, with some cells containing a number ("house") inside. Your task is to color ("place walls") in certain tiles, satisfying the following conditions:</p>
+        <ul>
+            <li>The "wall" must be interconnected. That is, every single shaded cell must be possible to reach from any other shaded cell.</li>
+            <li>There can't be any single 2x2 or larger blocks of cells that all contain "walls".</li>
+            <li>Every number must be part of an island ("estate") made up of empty (unshaded) cells. The number of cells contained in an "estate" must match the number that is also in the "estate".</li>
+            <li>Each "estate" must contain exactly one number ("house"): no "estate" can have more than one house, and there can't be any "estates" with no number contained within.</li>
+        </ul>
+        <p><strong>Controls</strong></p>
+        <ul>
+            <li>Left mouse button (click/hold): place or remove "walls"</li>
+            <li>Right mouse button (click/hold): place or remove markers</li>
+        </ul>
+    </dialog>
+    <dialog id="load-window" class="popup"></dialog>
+    <dialog id="save-window" class="popup"></dialog>
+    <dialog id="return-to-menu" class="popup"></dialog>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
