@@ -26,6 +26,20 @@ public class CollectorMinigame extends DirectionalMinigame {
         random = new Random();
     }
     
+    public CollectorMinigame(Random random) {
+        super(new Player((WIDTH - PLAYERSIZE) / 2, (HEIGHT - PLAYERSIZE) / 2, PLAYERSIZE, PLAYERSIZE, PLAYERSPEED), 0);
+        graphics = new CollectorMinigameGraphics();
+        this.random = random;
+    }
+    
+    public StationaryObject getCoin() {
+        return coin;
+    }
+
+    public int getCollectionTime() {
+        return collectionTime;
+    }
+    
     @Override
     public void tick() {
         if (!active || lost) {
@@ -40,9 +54,9 @@ public class CollectorMinigame extends DirectionalMinigame {
         else {
             collectionTime--;
         }
-        /*if (collectionTime == 0) {
+        if (collectionTime == 0) {
             lost = true;
-        }*/
+        }
     }
     
     private void spawnCoin() {
@@ -54,10 +68,6 @@ public class CollectorMinigame extends DirectionalMinigame {
     
     private boolean coinCollected() {
         return player.intersects(coin);
-    }
-    
-    public StationaryObject getCoin() {
-        return coin;
     }
     
 }

@@ -28,4 +28,10 @@ public class Player extends Sprite {
         return speed;
     }
     
+    // --- FOR TESTING ONLY ---
+    
+    public void warp(int x, int y) {
+        moveTo(x, y);
+    }
+    
 }

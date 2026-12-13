@@ -20,15 +20,25 @@ public class Game {
     public static final int HEIGHT = 600;
     public static final int TICK_MS = 20;
     
-    private final List<Minigame> minigames;
+    private final List<Minigame> minigames = new ArrayList<Minigame>();
     private long ticks;
     private boolean over;
     
     public Game() {
         ticks = 0;
-        minigames = new ArrayList<Minigame>();
         minigames.add(new CollectorMinigame());
         minigames.add(new DodgerMinigame());
+        minigames.add(new LaneSwitchMinigame());
+        minigames.add(new GapsMinigame());
+    }
+    
+    /**
+     * For testing purposes only.
+     */
+    public Game(Random random) {
+        ticks = 0;
+        minigames.add(new CollectorMinigame(random));
+        minigames.add(new DodgerMinigame(random));
         minigames.add(new LaneSwitchMinigame());
         minigames.add(new GapsMinigame());
     }
@@ -42,9 +52,13 @@ public class Game {
                     minigame.activate();
                 }
             }
-            minigame.tick();
+            if (minigame.isActive()) {
+                minigame.tick();
+                if (minigame.isLost()) {
+                    over = true;
+                }
+            }
         }
-        
     }
     
     public Minigame getTopLeft() {
@@ -63,8 +77,21 @@ public class Game {
         return minigames.get(3);
     }
     
+    /**
+     * For testing purposes only.
+     * 
+     * @return the number of ticks since the game began
+     */
+    public long getTicks() {
+        return ticks;
+    }
+    
     public long getScore() {
         return ticks * TICK_MS / 10;
+    }
+    
+    public boolean isOver() {
+        return over;
     }
     
     public void press(DirectionalMinigame minigame, Direction direction) {

@@ -20,9 +20,13 @@ public class MovingObject extends Sprite {
     }
     
     public void move(Direction direction) {
-        int dx = direction.getDx();
-        int dy = direction.getDy();
+        int dx = direction.getDx() * speed;
+        int dy = direction.getDy() * speed;
         moveBy(dx, dy);
+    }
+
+    public MovingObjectType getType() {
+        return type;
     }
     
 }

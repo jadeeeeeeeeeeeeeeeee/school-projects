@@ -52,4 +52,17 @@ public abstract class Minigame {
         active = true;
     }
     
+    //--- FOR TESTING ONLY ---
+    
+    /**
+     * Forces the minigame to count as lost; for testing purposes only.
+     */
+    public void lose() {
+        lost = true;
+    }
+    
+    public void warpPlayer(int x, int y) {
+        player.warp(x, y);
+    }
+    
 }

@@ -37,6 +37,8 @@ public class GamePanel extends JPanel {
     private static final int EDGEX = Game.WIDTH / 2;
     private static final int EDGEY = Game.HEIGHT / 2;
     private static final Font COUNTDOWNFONT = new Font("SansSerif", Font.PLAIN, 150);
+    private static final int COUNTDOWNCOLOR = 0xffffff;
+    public static final int PLAYERCOLOR = 0x000000;
     
     private Game game;
     
@@ -96,7 +98,6 @@ public class GamePanel extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setFont(COUNTDOWNFONT);
         game.getTopLeft().getGraphics().drawMinigame(g2, game.getTopLeft(), 0, 0);
         game.getTopRight().getGraphics().drawMinigame(g2, game.getTopRight(), EDGEX, 0);
         game.getBottomLeft().getGraphics().drawMinigame(g2, game.getBottomLeft(), 0, EDGEY);
@@ -140,6 +141,24 @@ public class GamePanel extends JPanel {
         g2.fillPolygon(triangle);
     }
     
+    public static void drawLeftTriangles(Graphics2D g2, Sprite sprite, int xShift, int yShift, int color, int amount) {
+        if (amount < 1 || amount > 10) {
+            throw new IllegalArgumentException("Invalid triangle amount: " + amount);
+        }
+        Polygon triangles = new Polygon();
+        int x = sprite.getX() + xShift;
+        int y = sprite.getY() + yShift;
+        int width = sprite.getWidth();
+        int height = sprite.getHeight() / amount;
+        triangles.addPoint(x + width, y);
+        for (int k = 0; k < amount; k++) {
+            triangles.addPoint(x, y + (2*k+1) * height / 2);
+            triangles.addPoint(x + width, y + (k+1) * height);
+        }
+        g2.setColor(new Color(color));
+        g2.fillPolygon(triangles);
+    }
+    
     public static void drawRightTriangle(Graphics2D g2, Sprite sprite, int xShift, int yShift, int color) {
         Polygon triangle = new Polygon();
         int x = sprite.getX() + xShift;
@@ -154,16 +173,27 @@ public class GamePanel extends JPanel {
     }
     
     public static void drawOval(Graphics2D g2, Sprite sprite, int xShift, int yShift, int color) {
-        int x = sprite.getX();
-        int y = sprite.getY();
+        int x = sprite.getX() + xShift;
+        int y = sprite.getY() + yShift;
         int width = sprite.getWidth();
         int height = sprite.getHeight();
         g2.setColor(new Color(color));
         g2.fillOval(x, y, width, height);
     }
     
+    public static void drawHorizontalLine(Graphics2D g2, int y, int thickness, int xShift, int yShift, int color) {
+        Polygon line = new Polygon();
+        line.addPoint(0 + xShift, y + thickness / 2 + yShift);
+        line.addPoint(0 + xShift + EDGEX, y + thickness / 2 + yShift);
+        line.addPoint(0 + xShift + EDGEX, y - (thickness / 2 + thickness % 2) + yShift);
+        line.addPoint(0 + xShift, y - (thickness / 2 + thickness % 2) + yShift);
+        g2.setColor(new Color(color));
+        g2.fillPolygon(line);
+    }
+    
     public static void drawCountdown(Graphics2D g2, Minigame minigame, int xShift, int yShift) {
-        g2.setColor(new Color(0xffffff));
+        g2.setFont(COUNTDOWNFONT);
+        g2.setColor(new Color(COUNTDOWNCOLOR));
         String message = String.valueOf(minigame.getTimeLeft());
         FontMetrics fm = g2.getFontMetrics();
         int x = (EDGEX - fm.stringWidth(message)) / 2 + xShift;
